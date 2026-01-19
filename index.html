@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My GitHub Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 flex">
+
+    <div class="w-64 bg-slate-900 h-screen text-white p-5 hidden md:block">
+        <h2 class="text-2xl font-bold mb-10">AdminDev</h2>
+        <nav class="space-y-4">
+            <a href="#" class="block p-3 rounded bg-blue-600">Dashboard</a>
+            <a href="#" class="block p-3 rounded hover:bg-slate-700">Analytics</a>
+            <a href="#" class="block p-3 rounded hover:bg-slate-700">Settings</a>
+        </nav>
+    </div>
+
+    <div class="flex-1 p-8">
+        <h1 class="text-2xl font-bold mb-6">Overview Performa</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">Total Pengunjung</p>
+                <h3 class="text-3xl font-bold text-blue-600">24,500</h3>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">Pendapatan</p>
+                <h3 class="text-3xl font-bold text-green-600">$4,200</h3>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm">
+                <p class="text-gray-500">Bounce Rate</p>
+                <h3 class="text-3xl font-bold text-red-500">12%</h3>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl shadow-sm">
+            <canvas id="myChart" height="100"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('myChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Pertumbuhan User',
+                    data: [12, 19, 15, 25, 22, 30],
+                    borderColor: 'rgb(59, 130, 246)',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)'
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
